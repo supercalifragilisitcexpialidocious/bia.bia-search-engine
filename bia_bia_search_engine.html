@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bia.bia search engine</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.container {
+  width: 600px;
+  max-width: 95%;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+  outline: none;
+}
+.results {
+  margin-top: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px;
+}
+.item {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.item:last-child {
+  border-bottom: none;
+}
+.highlight {
+  color: #16a34a;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>bia.bia search engine</h2>
+  <input type="text" id="search" placeholder="Type to search (e.g. 'phob', 'bia', 'arach')" />
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+const words = `.BIA
+
+ablutophobia
+acarophobia
+x acerbophobia
+achluophobia
+acousticophobia
+acrophobia
+aelurophobia
+aerobia
+aerophobia
+x agamobia
+agoraphobia
+agyrophobia
+aichmophobia
+ailourophobia
+ailurophobia
+x airphobia
+akebia
+albuminurophobia
+algophobia
+amathophobia
+amaxophobia
+amphibia
+anabia
+anaerobia
+ancraophobia
+androphobia
+anemophobia
+anginophobia
+anglophobia
+ankylophobia
+anthophobia
+anthropophobia
+anti-homophobia
+anti-transphobia
+anti-xenophobia
+antlophobia
+apeirophobia
+aphlebia
+apiphobia
+aquaphobia
+arabia
+arachnephobia
+arachnophobia
+arithmophobia
+arnebia
+asthenophobia
+astraphobia
+astrapophobia
+astrophobia
+asylabia
+asyllabia
+atelophobia
+athazagoraphobia
+atychiphobia
+aulophobia
+aurophobia
+automysophobia
+autophobia
+aviaphobia
+aviophobia
+bacteriophobia
+ballistophobia
+barophobia
+basiphobia
+basophobia
+bathmophobia
+bathophobia
+batophobia
+batrachophobia
+belonephobia
+bibliophobia
+biphobia
+blennophobia
+bromidrosiphobia
+brontephobia
+brontophobia
+cambia
+cambibia
+cancerophobia
+cancerphobia
+canophobia
+carcinophobia
+cardiophobia
+celtophobia
+chaetophobia
+cheimaphobia
+cheimatophobia
+chemophobia
+cherophobia
+cholerophobia
+chromatophobia
+chrometophobia
+chromophobia
+chronophobia
+cibophobia
+cimbia
+claustrophobia
+clinophobia
+cnidophobia
+cobia
+coenobia
+coitophobia
+collybia
+colombia
+columbia
+computerphobia
+conurbia
+coprostasophobia
+coulrophobia
+cremnophobia
+crystallophobia
+cumbia
+cyberphobia
+cymophobia
+cynophobia
+deipnophobia
+demonophobia
+demophobia
+dentophobia
+dermatobia
+dermatopathophobia
+dermatophobia
+dermatosiophobia
+diabetophobia
+dikephobia
+diplopiaphobia
+doraphobia
+dromophobia
+dysmorphophobia
+ecclesiophobia
+ecophobia
+eisoptrophobia
+electrophobia
+eleutherophobia
+emetophobia
+enetophobia
+entomophobia
+eosophobia
+erbia
+ergophobia
+ermitophobia
+erotophobia
+erythrophobia
+euphobia
+euphorbia
+europhobia
+exurbia
+febriphobia
+francophobia
+galabia
+galeophobia
+gallabia
+gallophobia
+gambia
+gametophobia
+gamophobia
+gelotophobia
+genophobia
+gephyrophobia
+gerascophobia
+germanophobia
+germaphobia
+germophobia
+gerontophobia
+geumatophobia
+globophobia
+glossophobia
+gobia
+graphophobia
+gringophobia
+gristhorbia
+gynephobia
+gynophobia
+hadephobia
+haemophobia
+hagiophobia
+hamartophobia
+haphephobia
+haptophobia
+harpaxophobia
+hedonophobia
+heliophobia
+helminthophobia
+hemaphobia
+hematophobia
+hemophobia
+heresyphobia
+herpetophobia
+heterophobia
+hexakosioihexekontahexaphobia
+hierophobia
+hippopotomonstrosesquipedaliophobia
+hippopotomonstrosesquippedaliophobia
+homichlophobia
+homophobia
+hormephobia
+hydrophobia
+hydrophobophobia
+hygrophobia
+hypegiaphobia
+hypercarbia
+hypnophobia
+hypsophobia
+ichthyophobia
+ideophobia
+islamophobia
+jabia
+japanophobia
+judaeophobia
+judeophobia
+judophobia
+kakorraphiaphobia
+katagelophobia
+katsaridaphobia
+kazaklambia
+kenophobia
+keraunophobia
+kinesiophobia
+kinetophobia
+kleptophobia
+kolobia
+koniophobia
+kopophobia
+koumpounophobia
+labia
+labibia
+laliophobia
+lalophobia
+lepidopterophobia
+lesbia
+lilapsophobia
+limnophobia
+linonophobia
+lipophobia
+lissamphibia
+logophobia
+lygophobia
+lyssophobia
+malesherbia
+maniaphobia
+masklophobia
+mastigophobia
+mechanophobia
+meningitophobia
+metallophobia
+metathesiophobia
+microbiophobia
+microphobia
+monophobia
+motorphobia
+musicophobia
+musophobia
+mycophobia
+mysophobia
+myxophobia
+namibia
+necrophobia
+neophobia
+nephophobia
+nomophobia
+nosophobia
+nubia
+nudophobia
+numerophobia
+nyctophobia
+obia
+ochlophobia
+ochophobia
+odontophobia
+oecophobia
+oikophobia
+olfactophobia
+ommetaphobia
+onomatophobia
+ophidiophobia
+ophiophobia
+ophresiophobia
+ophthalmophobia
+ornithophobia
+osmophobia
+ouranophobia
+panophobia
+panphobia
+pantaphobia
+pantophobia
+papaphobia
+papyrophobia
+parasitophobia
+paraskevidekatriaphobia
+parthenophobia
+pathophobia
+patroiophobia
+peccatiphobia
+peccatophobia
+pediculophobia
+pedophobia
+peniaphobia
+phagophobia
+pharmacophobia
+phasmophobia
+phengophobia
+philophobia
+philosophobia
+phobia
+phobophobia
+phonophobia
+photophobia
+phractamphibia
+phronemophobia
++ phthiriophobia
+phthisiophobia
+pneumatophobia
+pnigerophobia
+pnigophobia
+pogonophobia
+poinephobia
+politicophobia
+polyphobia
+potamophobia
+potophobia
+procambia
+proteinphobia
+pseudobia
+pseudohydrophobia
+pseudolabia
+psychophobia
+psychrophobia
+pteronophobia
+pyrophobia
+rabirubia
+ranidaphobia
+rebia
+rectophobia
+rhabdophobia
+rhibia
+rhizobia
+rubia
+russophobia
+rypophobia
+sabia
+sadachbia
+satanophobia
+scabia
+scabiophobia
+sciophobia
+scoleciphobia
+scopophobia
+scoptophobia
+scotophobia
+selaphobia
+serbia
+sesquipedalophobia
+siderophobia
+sitiophobia
+sitophobia
+snakephobia
+spectrophobia
+spermatophobia
+spermophobia
+stasiphobia
+stasophobia
+stygiophobia
+submechanophobia
+suburbia
+superbia
+symmetrophobia
+syphiliphobia
+syphilophobia
+tabophobia
+tachophobia
+taphephobia
+taphophobia
+tapinophobia
+taurophobia
+technophobia
+tecnocumbia
+teleophobia
+telephonophobia
+teratophobia
+terbia
+teutonophobia
+teutophobia
++ thaasophobia
+thalassophobia
+thanatophobia
+theatrophobia
+theophobia
+thermophobia
+thixophobia
+tibia
+tocophobia
+tokophobia
+tomophobia
+tonitrophobia
+topophobia
+torrubia
+toxicophobia
+toxiphobia
+toxophobia
+transphobia
+tredecaphobia
+tremophobia
+trichinophobia
+trichopathophobia
+trichophobia
+triskaidekaphobia
+trypanophobia
+tuberculophobia
+tyrannophobia
+uranophobia
+urbia
+urophobia
+vaccinophobia
+venereophobia
+xenophobia
+ytterbia
+zalabia
+zambia
+zelophobia
+zenobia
+zenophobia
+zoophobia
+
+BIA
+
+biabo
+biacetyl   : yl  (9)
+biacetylene    : lene (2)
+biacetyls
+biach    : iach (1)
+biaches
+biacid
+biacromial
+biacuminate    : nate (2)
+biacuru
+biajaiba   : iba (10)
+bialate
+bialgebra   : ebra (2)
+bialgebras
+biali
+bialies   : lies (4)
+bialis
+biallyl
+bialveolar   : olar (1)
+bialy
+bialys   : alys (3)
+bialystoker
+bianca
+bianchi
+bianchite
+bianco
+biangular
+biangulate
+biangulated
+biangulous
+bianisidine
+biannual   : ual (1)
+biannually   : lly  (2)
+biannuals
+biannulate
+bianzhong   : ong  (9)
+biarchy
+biarcuate
+biarcuated
+biarticular
+biarticulate
+biarticulated
+bias
+bias-variance
+biased
+biasedly
+biases
+biasing
+biasings
+biasness    : ss   (9)
+biasnesses
+biassed
+biassedly
+biasses
+biassing
+biasteric
+biasways    : ways (5)
+biaswise
+biatch    : atch (1)
+biatches
+biathlete
+biathletes   : etes (3)
+biathlon    : hlon (1)
+biathlons   : lons (2)
+biatomic    : omic (2)
+biaural
+biauricular
+biauriculate
+biaxal    : xal  (2)
+biaxial
+biaxiality     : ity  (2)
+biaxially
+biaxillary`.split(/\n+/);
+
+const input = document.getElementById("search");
+const resultsDiv = document.getElementById("results");
+
+function highlight(word, query) {
+  const i = word.toLowerCase().indexOf(query.toLowerCase());
+  if (i === -1) return word;
+  return word.substring(0, i) +
+    '<span class="highlight">' + word.substring(i, i + query.length) + '</span>' +
+    word.substring(i + query.length);
+}
+
+input.addEventListener("input", () => {
+  const query = input.value.trim();
+  resultsDiv.innerHTML = "";
+
+  if (!query) return;
+
+  const matches = words
+    .filter(w => w.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => {
+      const aStarts = a.toLowerCase().startsWith(query.toLowerCase());
+      const bStarts = b.toLowerCase().startsWith(query.toLowerCase());
+      return bStarts - aStarts;
+    })
+    .slice(0, 200);
+
+  matches.forEach(word => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = highlight(word, query);
+    resultsDiv.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
